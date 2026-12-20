@@ -1,15 +1,18 @@
 """Extract exact emptied-state (L=0) rigid-body mass, CG, inertia tensor, and thruster geometry."""
+import os
+from pathlib import Path as _Path
+_REPO_ROOT = _Path(__file__).resolve().parents[2]
 import json
 import subprocess
 from pathlib import Path
 import numpy as np
 
-OUT_DIR = Path(r"D:\Underwaterrobot\output\gemini\PROP310_START")
-FLOAT310_DIR = Path(r"D:\Underwaterrobot\output\codex\FLOAT310")
+OUT_DIR = Path(_REPO_ROOT / "CFD" / "Surface_Propulsion")
+FLOAT310_DIR = Path(_REPO_ROOT / "Data" / "CAD_Mass_Ballast")
 
 PS_QUERY = r"""
 $ErrorActionPreference = 'Stop'
-$interop = 'D:\SW2025\SOLIDWORKS\api\redist\SolidWorks.Interop.sldworks.dll'
+$interop = '${SW_INTEROP_DLL}'
 [Reflection.Assembly]::LoadFrom($interop) | Out-Null
 Add-Type -ReferencedAssemblies @($interop) -TypeDefinition @'
 using System;

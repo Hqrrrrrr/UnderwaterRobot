@@ -1,10 +1,13 @@
 """Verify static-float convergence over 0 -> 3.80 s (last 1.0 s window) on v2_sym_hex and compare vs v1 & FLOAT310."""
+import os
+from pathlib import Path as _Path
+_REPO_ROOT = _Path(__file__).resolve().parents[3]
 import json
 from pathlib import Path
 import h5py
 import numpy as np
 
-BASE_DIR = Path(r"D:\Underwaterrobot\output\gemini\PROP310_START")
+BASE_DIR = Path(_REPO_ROOT / "CFD" / "Surface_Propulsion")
 V2_DIR = BASE_DIR / "v2_sym_hex"
 M_KG = 0.654320240645
 G_ACC = 9.81

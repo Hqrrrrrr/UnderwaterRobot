@@ -1,0 +1,9 @@
+# Python dependencies for data analysis, visualization, and post-processing (Python 3.12+)
+numpy>=1.26
+scipy>=1.12
+trimesh>=4.0
+h5py>=3.10
+matplotlib>=3.8
+imageio-ffmpeg>=0.4
+pandas>=2.2
+pillow>=10.0

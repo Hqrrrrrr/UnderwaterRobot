@@ -1,11 +1,14 @@
 """Back up and fix the v2 static-float vertical force error in REPORT_PROP310_zh.md."""
 from __future__ import annotations
+import os
+from pathlib import Path as _Path
+_REPO_ROOT = _Path(__file__).resolve().parents[3]
 
 import shutil
 from pathlib import Path
 
-REPORT = Path(r"D:\Underwaterrobot\output\gemini\PROP310_START\REPORT_PROP310_zh.md")
-BAK_LOCAL = Path(r"D:\Underwaterrobot\output\gemini\PROP310_VERIFY\REPORT_PROP310_zh.md.bak")
+REPORT = Path(_REPO_ROOT / "Docs" / "REPORT_PROP310_zh.md")
+BAK_LOCAL = Path(_REPO_ROOT / "local_external" / "REPORT_PROP310_zh.md.bak")
 
 def main():
     BAK_LOCAL.parent.mkdir(parents=True, exist_ok=True)

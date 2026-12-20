@@ -1,5 +1,8 @@
 """Post-process PROP310 Fluent 2022 R1 results: CSVs, plots, flow-field slices, 3-views, and 3 MP4 animations."""
 from __future__ import annotations
+import os
+from pathlib import Path as _Path
+_REPO_ROOT = _Path(__file__).resolve().parents[2]
 
 import json
 import re
@@ -19,7 +22,7 @@ from scipy.interpolate import RegularGridInterpolator
 from scipy.spatial.transform import Rotation
 import trimesh
 
-BASE_DIR = Path(r"D:\Underwaterrobot\output\gemini\PROP310_START")
+BASE_DIR = Path(_REPO_ROOT / "CFD" / "Surface_Propulsion")
 V2_DIR = BASE_DIR / "v2_sym_hex"
 STL_PATH = BASE_DIR / "robot_cfd_hull.stl"
 

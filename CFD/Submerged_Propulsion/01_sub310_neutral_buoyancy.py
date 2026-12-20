@@ -1,5 +1,8 @@
 """Compute exact neutral-buoyancy state, CG(L), inertia tensor I(L), and hydrostatics for SUB310."""
 from __future__ import annotations
+import os
+from pathlib import Path as _Path
+_REPO_ROOT = _Path(__file__).resolve().parents[2]
 
 import json
 import sys
@@ -8,12 +11,12 @@ from pathlib import Path
 import numpy as np
 from scipy.ndimage import label
 
-PROP310_DIR = Path(r"D:\Underwaterrobot\output\gemini\PROP310_START")
+PROP310_DIR = Path(_REPO_ROOT / "CFD" / "Surface_Propulsion")
 V2_DIR = PROP310_DIR / "v2_sym_hex"
-OUT_DIR = Path(r"D:\Underwaterrobot\output\gemini\SUB310")
-MAT18_PATH = Path(r"D:\Underwaterrobot\output\codex\MAT18\mass.json")
-FLOAT310_DIR = Path(r"D:\Underwaterrobot\output\codex\FLOAT310")
-WALL310_TRIM = Path(r"D:\Underwaterrobot\output\codex\WALL310\trim.json")
+OUT_DIR = Path(_REPO_ROOT / "CFD" / "Submerged_Propulsion")
+MAT18_PATH = Path(_REPO_ROOT / "Data" / "CAD_Mass_Ballast" / "MAT18_mass.json")
+FLOAT310_DIR = Path(_REPO_ROOT / "Data" / "CAD_Mass_Ballast")
+WALL310_TRIM = Path(_REPO_ROOT / "Data" / "CAD_Mass_Ballast" / "WALL310_trim.json")
 
 RHO_WATER = 1000.0  # kg/m^3
 G_ACC = 9.81        # m/s^2

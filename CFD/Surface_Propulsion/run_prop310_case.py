@@ -1,5 +1,8 @@
 """Guarded segmented Fluent 2022 R1 runner for PROP310 propulsion cases."""
 from __future__ import annotations
+import os
+from pathlib import Path as _Path
+_REPO_ROOT = _Path(__file__).resolve().parents[2]
 
 import json
 import re
@@ -8,8 +11,8 @@ import time
 from datetime import datetime
 from pathlib import Path
 
-FLUENT = Path(r"D:\ANSYS2022\ANSYS Inc\v221\fluent\ntbin\win64\fluent.exe")
-BASE_DIR = Path(r"D:\Underwaterrobot\output\gemini\PROP310_START")
+FLUENT = Path(os.environ.get("FLUENT_EXE", "fluent"))
+BASE_DIR = Path(_REPO_ROOT / "CFD" / "Surface_Propulsion")
 
 FATAL_RE = re.compile(
     r"([1-9]\d*\s+overset orphan cells|negative cell volume|"

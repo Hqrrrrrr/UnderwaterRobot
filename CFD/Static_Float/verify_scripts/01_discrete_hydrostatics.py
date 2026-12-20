@@ -1,5 +1,8 @@
 """Independent discrete-geometry hydrostatics & mesh-refinement pitch bias decomposition."""
 from __future__ import annotations
+import os
+from pathlib import Path as _Path
+_REPO_ROOT = _Path(__file__).resolve().parents[3]
 
 import json
 import sys
@@ -8,8 +11,8 @@ from pathlib import Path
 import numpy as np
 from scipy.ndimage import label
 
-PROP_DIR = Path(r"D:\Underwaterrobot\output\gemini\PROP310_START")
-OUT_DIR = Path(r"D:\Underwaterrobot\output\gemini\PROP310_VERIFY")
+PROP_DIR = Path(_REPO_ROOT / "CFD" / "Surface_Propulsion")
+OUT_DIR = Path(_REPO_ROOT / "CFD" / "Static_Float" / "verify_scripts")
 
 sys.path.insert(0, str(PROP_DIR))
 import importlib.util

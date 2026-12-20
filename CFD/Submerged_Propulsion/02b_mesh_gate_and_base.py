@@ -1,5 +1,8 @@
 """Create SUB310 single-phase submerged base checkpoint & run mesh/buoyancy gate check."""
 from __future__ import annotations
+import os
+from pathlib import Path as _Path
+_REPO_ROOT = _Path(__file__).resolve().parents[2]
 
 import json
 import re
@@ -9,8 +12,8 @@ import sys
 import time
 from pathlib import Path
 
-FLUENT_EXE = Path(r"D:\ANSYS2022\ANSYS Inc\v221\fluent\ntbin\win64\fluent.exe")
-SUB_DIR = Path(r"D:\Underwaterrobot\output\gemini\SUB310")
+FLUENT_EXE = Path(os.environ.get("FLUENT_EXE", "fluent"))
+SUB_DIR = Path(_REPO_ROOT / "CFD" / "Submerged_Propulsion")
 
 
 def stage_udf(case_dir: Path, params: dict, thrust_per_prop: float, t_start_flow: float = 0.0,

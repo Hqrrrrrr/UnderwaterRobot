@@ -1,5 +1,8 @@
 """Build deep submerged Overset hex mesh for SUB310 (robot CG at Y = -0.50 m, single-phase water)."""
 from __future__ import annotations
+import os
+from pathlib import Path as _Path
+_REPO_ROOT = _Path(__file__).resolve().parents[2]
 
 import json
 import re
@@ -9,9 +12,9 @@ from pathlib import Path
 
 import numpy as np
 
-PROP310_DIR = Path(r"D:\Underwaterrobot\output\gemini\PROP310_START")
+PROP310_DIR = Path(_REPO_ROOT / "CFD" / "Surface_Propulsion")
 V2_DIR = PROP310_DIR / "v2_sym_hex"
-OUT_DIR = Path(r"D:\Underwaterrobot\output\gemini\SUB310")
+OUT_DIR = Path(_REPO_ROOT / "CFD" / "Submerged_Propulsion")
 
 sys.path.insert(0, str(PROP310_DIR))
 import importlib.util
@@ -110,7 +113,7 @@ def main():
 
     build_sub_background_hex()
 
-    sys.path.insert(0, r"D:\Underwaterrobot\output\static_float_v1123")
+    sys.path.insert(0, _REPO_ROOT / "local_external" / "static_float_v1123")
     import combine_meshes
     combine_meshes.HERE = OUT_DIR
     combine_meshes.combine()

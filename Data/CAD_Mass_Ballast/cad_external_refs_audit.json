@@ -1,0 +1,13 @@
+{
+  "assembly_path": "CAD/new_robot/new robot.SLDASM",
+  "open_errors": 2,
+  "open_warnings": 0,
+  "total_components": 59,
+  "resolved": 59,
+  "lightweight": 0,
+  "suppressed": 0,
+  "missing_files": 0,
+  "outside_directory_refs": [],
+  "missing_list": [],
+  "saved_any_changes": false
+}

@@ -6,6 +6,9 @@ real CAD hull STL (robot_cfd_hull.stl), and explicit provenance labels distingui
   - Python coupled electromechanical-hydrodynamic model (Videos 4-5)
 """
 from __future__ import annotations
+import os
+from pathlib import Path as _Path
+_REPO_ROOT = _Path(__file__).resolve().parents[2]
 
 import argparse
 import json
@@ -25,9 +28,9 @@ import trimesh
 plt.rcParams["font.sans-serif"] = ["Microsoft YaHei", "SimHei", "DejaVu Sans"]
 plt.rcParams["axes.unicode_minus"] = False
 
-SUB_DIR = Path(r"D:\Underwaterrobot\output\gemini\SUB310")
-PROP_DIR = Path(r"D:\Underwaterrobot\output\gemini\PROP310_START")
-VBS_DIR = Path(r"D:\Underwaterrobot\output\gemini\VBS_DYNAMIC310")
+SUB_DIR = Path(_REPO_ROOT / "CFD" / "Submerged_Propulsion")
+PROP_DIR = Path(_REPO_ROOT / "CFD" / "Surface_Propulsion")
+VBS_DIR = Path(_REPO_ROOT / "Data" / "Buoyancy_System")
 STL_PATH = PROP_DIR / "robot_cfd_hull.stl"
 
 W_HD, H_HD = 1920, 1080

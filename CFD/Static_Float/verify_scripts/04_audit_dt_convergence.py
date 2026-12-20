@@ -1,12 +1,15 @@
 """Unified-window timestep convergence audit for PROP310 dt=0.005s vs dt=0.0025s."""
 from __future__ import annotations
+import os
+from pathlib import Path as _Path
+_REPO_ROOT = _Path(__file__).resolve().parents[3]
 
 import json
 from pathlib import Path
 import numpy as np
 
-PROP_DIR = Path(r"D:\Underwaterrobot\output\gemini\PROP310_START")
-OUT_DIR = Path(r"D:\Underwaterrobot\output\gemini\PROP310_VERIFY")
+PROP_DIR = Path(_REPO_ROOT / "CFD" / "Surface_Propulsion")
+OUT_DIR = Path(_REPO_ROOT / "CFD" / "Static_Float" / "verify_scripts")
 
 
 def load_case(name: str):

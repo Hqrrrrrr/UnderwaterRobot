@@ -1,5 +1,8 @@
 """Export SUB310 CSVs and HD engineering comparison plots."""
 from __future__ import annotations
+import os
+from pathlib import Path as _Path
+_REPO_ROOT = _Path(__file__).resolve().parents[2]
 
 import json
 from pathlib import Path
@@ -11,8 +14,8 @@ import matplotlib.pyplot as plt
 plt.rcParams["font.sans-serif"] = ["Microsoft YaHei", "SimHei", "DejaVu Sans"]
 plt.rcParams["axes.unicode_minus"] = False
 
-SUB_DIR = Path(r"D:\Underwaterrobot\output\gemini\SUB310")
-PROP_DIR = Path(r"D:\Underwaterrobot\output\gemini\PROP310_START")
+SUB_DIR = Path(_REPO_ROOT / "CFD" / "Submerged_Propulsion")
+PROP_DIR = Path(_REPO_ROOT / "CFD" / "Surface_Propulsion")
 
 TEAL, ORANGE, BLUE, RED, INK = "#007f91", "#d97706", "#2563eb", "#dc2626", "#133046"
 

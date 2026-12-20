@@ -1,5 +1,8 @@
 """Independent post-processing audit for PROP310_START HDF5 fields, overset cells, Euler angles, and moments."""
 from __future__ import annotations
+import os
+from pathlib import Path as _Path
+_REPO_ROOT = _Path(__file__).resolve().parents[3]
 
 import json
 import re
@@ -9,9 +12,9 @@ import h5py
 import numpy as np
 from scipy.spatial.transform import Rotation
 
-PROP_DIR = Path(r"D:\Underwaterrobot\output\gemini\PROP310_START")
+PROP_DIR = Path(_REPO_ROOT / "CFD" / "Surface_Propulsion")
 V2_DIR = PROP_DIR / "v2_sym_hex"
-OUT_DIR = Path(r"D:\Underwaterrobot\output\gemini\PROP310_VERIFY")
+OUT_DIR = Path(_REPO_ROOT / "CFD" / "Static_Float" / "verify_scripts")
 
 
 def grid_axis(*segments):

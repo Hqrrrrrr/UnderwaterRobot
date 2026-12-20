@@ -1,10 +1,13 @@
 """Segmented guarded static-float equilibration & extended undamped 6DOF convergence check (0 -> 3.80 s) on v2_sym_hex."""
+import os
+from pathlib import Path as _Path
+_REPO_ROOT = _Path(__file__).resolve().parents[3]
 import json
 import shutil
 import sys
 from pathlib import Path
 
-BASE_DIR = Path(r"D:\Underwaterrobot\output\gemini\PROP310_START")
+BASE_DIR = Path(_REPO_ROOT / "CFD" / "Surface_Propulsion")
 V2_DIR = BASE_DIR / "v2_sym_hex"
 sys.path.insert(0, str(BASE_DIR))
 from run_prop310_case import run_segment, stitch_motion

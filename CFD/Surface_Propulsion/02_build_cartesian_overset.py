@@ -1,4 +1,7 @@
 """Build waterline-aligned pure Cartesian hexahedral Overset component & background meshes."""
+import os
+from pathlib import Path as _Path
+_REPO_ROOT = _Path(__file__).resolve().parents[2]
 import json
 import shutil
 from pathlib import Path
@@ -9,8 +12,8 @@ import matplotlib.pyplot as plt
 import numpy as np
 from scipy.ndimage import label
 
-OUT_DIR = Path(r"D:\Underwaterrobot\output\gemini\PROP310_START")
-FLOAT310_DIR = Path(r"D:\Underwaterrobot\output\codex\FLOAT310")
+OUT_DIR = Path(_REPO_ROOT / "CFD" / "Surface_Propulsion")
+FLOAT310_DIR = Path(_REPO_ROOT / "Data" / "CAD_Mass_Ballast")
 
 
 def raster_triangles_to_grid(bin_path, grid, h=0.25):
@@ -263,7 +266,7 @@ def build_background_hex():
 
 def combine_overset():
     import sys
-    sys.path.insert(0, r"D:\Underwaterrobot\output\static_float_v1123")
+    sys.path.insert(0, _REPO_ROOT / "local_external" / "static_float_v1123")
     import combine_meshes
     shutil.copyfile(OUT_DIR / "robot_component.msh", OUT_DIR / "robot_component_pose.msh")
     combine_meshes.HERE = OUT_DIR

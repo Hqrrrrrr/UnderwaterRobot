@@ -1,5 +1,8 @@
 """Segmented guarded Fluent 2022 R1 runner for SUB310 submerged 6DOF cases."""
 from __future__ import annotations
+import os
+from pathlib import Path as _Path
+_REPO_ROOT = _Path(__file__).resolve().parents[2]
 
 import argparse
 import importlib.util
@@ -9,7 +12,7 @@ import shutil
 import time
 from pathlib import Path
 
-SUB_DIR = Path(r"D:\Underwaterrobot\output\gemini\SUB310")
+SUB_DIR = Path(_REPO_ROOT / "CFD" / "Submerged_Propulsion")
 
 spec = importlib.util.spec_from_file_location("mg", SUB_DIR / "02b_mesh_gate_and_base.py")
 mg = importlib.util.module_from_spec(spec)

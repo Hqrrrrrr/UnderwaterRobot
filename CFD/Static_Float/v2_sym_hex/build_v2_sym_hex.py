@@ -1,4 +1,7 @@
 """Build exact sub-voxel symmetric Cartesian hex Overset mesh (v2_sym_hex) to resolve static-float pitch/roll bias."""
+import os
+from pathlib import Path as _Path
+_REPO_ROOT = _Path(__file__).resolve().parents[3]
 import json
 import shutil
 import sys
@@ -10,9 +13,9 @@ import matplotlib.pyplot as plt
 import numpy as np
 from scipy.ndimage import label
 
-BASE_DIR = Path(r"D:\Underwaterrobot\output\gemini\PROP310_START")
+BASE_DIR = Path(_REPO_ROOT / "CFD" / "Surface_Propulsion")
 OUT_DIR = BASE_DIR / "v2_sym_hex"
-FLOAT310_DIR = Path(r"D:\Underwaterrobot\output\codex\FLOAT310")
+FLOAT310_DIR = Path(_REPO_ROOT / "Data" / "CAD_Mass_Ballast")
 
 sys.path.insert(0, str(BASE_DIR))
 import importlib.util
@@ -167,7 +170,7 @@ def main():
     build_v2_component_hex(vol_xyz, params)
     build_v2_background_hex()
 
-    sys.path.insert(0, r"D:\Underwaterrobot\output\static_float_v1123")
+    sys.path.insert(0, _REPO_ROOT / "local_external" / "static_float_v1123")
     import combine_meshes
     shutil.copyfile(OUT_DIR / "robot_component.msh", OUT_DIR / "robot_component_pose.msh")
     combine_meshes.HERE = OUT_DIR
