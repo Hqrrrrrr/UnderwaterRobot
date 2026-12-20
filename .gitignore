@@ -1,0 +1,34 @@
+# Fluent & solver temporary / large checkpoint files
+*.cas
+*.cas.h5
+*.dat
+*.dat.h5
+*.msh
+*.trn
+*.log
+*.err
+*.bat
+libudf*/
+
+# Python & OS / SolidWorks lock caches
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+tmp/
+~$*
+
+# Raw binary voxel grids & temporary dumps
+*.npy
+*.bin
+*.exe
+*.bak
+
+# Never commit internal AI collaboration configs, logs, or secrets
+.ai/
+.env
+*.key
+*.pem
+*secret*
+*token*
+*credential*

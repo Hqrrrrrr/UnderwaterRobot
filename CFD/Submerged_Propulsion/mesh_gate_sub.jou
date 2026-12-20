@@ -1,0 +1,34 @@
+/file/read-case tank_robot_overset.msh
+/mesh/check
+/define/boundary-conditions/zone-type overset-boundary overset
+/define/overset-interfaces/create robot-interface tank-fluid () robot-fluid () no
+/define/overset-interfaces/options/verbosity 2
+/define/models/unsteady-1st-order yes
+/define/models/viscous/kw-sst yes
+/define/operating-conditions/gravity yes 0 -9.81 0
+/define/operating-conditions/operating-density? yes 1000
+/define/materials/copy fluid water-liquid
+/define/materials/change-create water-liquid water-liquid yes constant 1000 no no no no no no
+/define/boundary-conditions/set/fluid tank-fluid robot-fluid () material yes water-liquid q
+/define/user-defined/use-built-in-compiler? yes
+/define/user-defined/compiled-functions compile libudf_sub310 yes sub310_udf.c "" ""
+/define/user-defined/compiled-functions load libudf_sub310
+/define/user-defined/function-hooks/initialization init_hydrostatic::libudf_sub310 ""
+/define/user-defined/function-hooks/adjust update_thruster_disk::libudf_sub310 ""
+/solve/set/discretization-scheme/pressure 14
+/solve/initialize/initialize-flow
+/solve/patch tank-fluid robot-fluid () omega 10.0
+/solve/patch tank-fluid robot-fluid () k 1e-5
+/define/dynamic-mesh/dynamic-mesh? yes no yes no no
+/define/dynamic-mesh/controls/smoothing? no
+/define/dynamic-mesh/controls/six-dof-parameters/x-component-of-gravity 0
+/define/dynamic-mesh/controls/six-dof-parameters/y-component-of-gravity -9.81
+/define/dynamic-mesh/controls/six-dof-parameters/z-component-of-gravity 0
+/define/dynamic-mesh/controls/six-dof-parameters/motion-history? yes
+/define/dynamic-mesh/controls/six-dof-parameters/motion-history-file-name base_check
+/define/dynamic-mesh/zones/create robot-wall rigid-body robot_sub_6dof::libudf_sub310 no yes no no 0.0 -0.50 0.0 0 0 0 1 0 0 0 0 0 0 robot-fluid constant 0 no no
+/define/dynamic-mesh/zones/create robot-fluid rigid-body robot_sub_6dof::libudf_sub310 yes yes no 0.0 -0.50 0.0 0 0 0 1 0 0 0 0 0 0
+/report/forces/wall-forces no robot-wall () 0 1 0 no
+/report/forces/wall-moments no robot-wall () 0 -0.50 0 1 0 0 no
+/file/write-case-data sub310_base.cas.h5
+/exit yes

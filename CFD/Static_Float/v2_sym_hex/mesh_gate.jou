@@ -1,0 +1,7 @@
+/file/read-case tank_robot_overset.msh
+/mesh/check
+/define/boundary-conditions/zone-type overset-boundary overset
+/define/overset-interfaces/create robot-interface tank-fluid () robot-fluid () no
+/define/overset-interfaces/options/verbosity 2
+/define/overset-interfaces/check
+/exit yes

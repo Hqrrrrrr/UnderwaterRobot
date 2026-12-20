@@ -1,0 +1,45 @@
+{
+  "final_time_s": 3.8,
+  "final_pose": {
+    "cg_m": [
+      -5.02808e-07,
+      -0.0323234,
+      0.000105235
+    ],
+    "pitch_bow_up_deg": 3.47731,
+    "roll_deg": 0.09143,
+    "yaw_deg": -0.01889
+  },
+  "last_1s_convergence": {
+    "pitch_p2p_deg": 0.657,
+    "roll_p2p_deg": 0.006529999999999994,
+    "yaw_p2p_deg": 0.00875,
+    "heave_p2p_mm": 0.4697999999999994,
+    "mean_abs_dpitch_dt_degps": 0.6928457711442786,
+    "mean_abs_droll_dt_degps": 0.012338308457711437,
+    "mean_abs_dyaw_dt_degps": 0.008766169154228856,
+    "max_abs_dx_mm": 0.0043716200000000005,
+    "max_abs_dz_mm": 0.520198
+  },
+  "field_check": {
+    "top_layer_max_water_vof": 0.0,
+    "top_layer_max_vmag_mps": 0.003473036584154827,
+    "far_field_max_vmag_mps": 0.0001987262695193523,
+    "p_min_Pa": -0.003434615490019075,
+    "p_max_Pa": 4703.040029484959
+  },
+  "comparison": {
+    "FLOAT310_hydrostatic": {
+      "pitch_deg": 0.1635,
+      "roll_deg": 0.04
+    },
+    "v1_cartesian_1p20s": {
+      "pitch_deg": 2.7995,
+      "roll_deg": 0.7497
+    },
+    "v2_sym_hex_final": {
+      "pitch_deg": 3.47731,
+      "roll_deg": 0.09143
+    }
+  }
+}

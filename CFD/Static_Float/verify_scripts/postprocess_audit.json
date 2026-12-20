@@ -1,0 +1,112 @@
+{
+  "cell_zones_in_cas_h5": {
+    "2": [
+      1,
+      631488
+    ],
+    "7": [
+      631489,
+      1003786
+    ]
+  },
+  "reshape_ordering_audit": {
+    "n_bg_cells": 631488,
+    "assumed_shape": [
+      66,
+      52,
+      184
+    ],
+    "max_centroid_error_m": 4.91465175364766e-11,
+    "mean_centroid_error_m": 1.3795932033172923e-11,
+    "fraction_matching_within_1um": 1.0,
+    "ordering_is_EXACT_C_order": true,
+    "true_farfield_air_ymin_m": 0.00125,
+    "true_farfield_water_ymax_m": -0.00125,
+    "assumed_air_ymin_m": 0.00125,
+    "assumed_water_ymax_m": -0.0012500000000000011,
+    "true_vof_y_sanity_ok": true
+  },
+  "dat_h5_keys": {
+    "phase_1_cells": [
+      "SV_BF_V",
+      "SV_CELL_GRID_V",
+      "SV_DENSITY",
+      "SV_DENSITY_M1",
+      "SV_DVOLUME_DT",
+      "SV_K",
+      "SV_K_M1",
+      "SV_MU_LAM",
+      "SV_MU_T",
+      "SV_O",
+      "SV_O_M1",
+      "SV_P",
+      "SV_PSEUDO_DT",
+      "SV_P_M1",
+      "SV_U",
+      "SV_U_M1",
+      "SV_V",
+      "SV_V_M1",
+      "SV_W",
+      "SV_WALL_DIST",
+      "SV_W_M1",
+      "fields"
+    ],
+    "phase_3_cells": [
+      "SV_DENSITY",
+      "SV_DENSITY_M1",
+      "SV_MU_LAM",
+      "SV_VOF",
+      "SV_VOF_M1",
+      "fields"
+    ],
+    "overset_marker_keys": [],
+    "total_vof_cells": 1003786
+  },
+  "euler_convention_audit": [
+    {
+      "theta_deg": [
+        -3.48,
+        -0.02,
+        0.09
+      ],
+      "max_diff_vs_scipy_xyz_extrinsic": 9.59915786297791e-05,
+      "max_diff_vs_scipy_XYZ_intrinsic": 1.1102230246251565e-16
+    },
+    {
+      "theta_deg": [
+        -1.68,
+        0.03,
+        0.09
+      ],
+      "max_diff_vs_scipy_xyz_extrinsic": 4.6277247602212934e-05,
+      "max_diff_vs_scipy_XYZ_intrinsic": 2.220446049250313e-16
+    },
+    {
+      "theta_deg": [
+        -5.0,
+        2.0,
+        5.0
+      ],
+      "max_diff_vs_scipy_xyz_extrinsic": 0.007861224380722977,
+      "max_diff_vs_scipy_XYZ_intrinsic": 1.1102230246251565e-16
+    }
+  ],
+  "v2_static_float_log_audit": {
+    "final_5_Fy_N": [
+      6.41932,
+      -9.5440875e-07,
+      6.4193742,
+      -2.994784e-07,
+      6.4191555
+    ],
+    "final_Fy_N": 6.4191555,
+    "weight_Mg_N": 6.418881560727451,
+    "rel_error_pct": 0.004267710347307766,
+    "reversed_flow_count_msgs": 390,
+    "reversed_flow_min_max_last": [
+      2949,
+      3847,
+      3237
+    ]
+  }
+}

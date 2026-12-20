@@ -1,0 +1,45 @@
+{
+  "final_time_s": 1.2,
+  "final_cg_m": [
+    -6.60993e-05,
+    -0.0319436,
+    -0.000155024
+  ],
+  "final_theta_xyz_deg": [
+    -2.7995,
+    0.0045731,
+    0.749694
+  ],
+  "wall_forces_from_trn_N": {
+    "Fx": 0.00018167,
+    "Fy": 6.42152,
+    "Fz": -0.00050081
+  },
+  "weight_N": 6.418882,
+  "buoyancy_error_pct": 0.0411,
+  "undamped_window_0p80_1p20": {
+    "max_abs_dx_mm": 0.06608595369999999,
+    "max_abs_dy_mm": 0.6698000000000051,
+    "max_abs_dz_mm": 0.15499522599999999,
+    "pitch_range_deg": [
+      2.20155,
+      2.7995
+    ],
+    "roll_range_deg": [
+      0.596574,
+      0.749694
+    ],
+    "yaw_range_deg": [
+      1.32036e-05,
+      0.00473057
+    ]
+  },
+  "outlet_and_field_audit": {
+    "top_layer_max_water_vof": 0.0,
+    "top_layer_max_vmag_mps": 0.0013167613817132117,
+    "far_field_max_vmag_mps": 1.2509093061911542e-06,
+    "p_min_Pa": -0.010602763740330971,
+    "p_max_Pa": 4738.665636070188,
+    "expected_bottom_hydrostatic_Pa": 4908.0
+  }
+}
