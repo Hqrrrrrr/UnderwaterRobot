@@ -6,6 +6,49 @@
 
 ---
 
+## 🎬 核心仿真视频展示（点击任意画面查看高清原画 MP4）
+
+### 主打演示 ①：水下 0.5 m 双推进器启动航行（`SUB_B_0p15N` · `0.15 N/桨`）
+
+> **[ANSYS Fluent 2022 R1 真实三维瞬态 6DOF CFD]** · 全程 5.0 s 前进 **`1.4738 m`**、末速 **`0.3720 m/s`**（较水面 `+14.8%`）、上浮 **`+32.3 mm`**、首仰 `+0.73°`（峰值 `+1.59°`）、偏航 `+5.82°` · [下载/查看原画 MP4 (1920×1080)](Videos/Submerged_Propulsion/video2_sub_0p15N_cruise.mp4)
+
+<p align="center">
+  <a href="Videos/Submerged_Propulsion/video2_sub_0p15N_cruise.mp4">
+    <img src="Videos/Previews/video2_sub_0p15N_cruise.gif" alt="水下 0.5 m 双推进器启动航行 CFD 预览" width="100%" />
+  </a>
+</p>
+
+### 主打演示 ②：水面 vs 水下 0.5 m 同步航行对比（同 `0.15 N/桨`）
+
+> **[ANSYS Fluent 2022 R1 真实三维瞬态 6DOF CFD]** · 水下消除兴波阻力后，等效阻力面积由 **`0.00572`** 降至 **`0.00434 m²`（`-24.1%`）**，5 s 航程领先 **`+0.200 m`** · [下载/查看原画 MP4 (1920×1080)](Videos/Submerged_Propulsion/video3_surface_vs_submerged_0p15N.mp4)
+
+<p align="center">
+  <a href="Videos/Submerged_Propulsion/video3_surface_vs_submerged_0p15N.mp4">
+    <img src="Videos/Previews/video3_surface_vs_submerged_0p15N.gif" alt="水面 vs 水下 0.5 m 同步航行对比 CFD 预览" width="100%" />
+  </a>
+</p>
+
+### A. 水下与水面 Fluent 2022 R1 真实 CFD 仿真视频集
+
+| 水下 0.5 m 无动力中性悬浮（`SUB_A_0N`） | 水面 0.15 N/桨 · 固定全局视角 |
+| :---: | :---: |
+| <a href="Videos/Submerged_Propulsion/video1_sub_unpowered_hover.mp4"><img src="Videos/Previews/video1_sub_unpowered_hover.gif" alt="水下无动力中性悬浮" width="100%" /></a> | <a href="Videos/Surface_Propulsion/prop310_0p15N_fixed_view.mp4"><img src="Videos/Previews/prop310_0p15N_fixed_view.gif" alt="水面固定视角" width="100%" /></a> |
+| **Fluent CFD** · 5 s 深度漂移 `≤1 μm`、首仰 `-0.002°` · [原画 MP4](Videos/Submerged_Propulsion/video1_sub_unpowered_hover.mp4) | **Fluent CFD** · 5 s 前进 `1.274 m`、末速 `0.324 m/s` · [原画 MP4](Videos/Surface_Propulsion/prop310_0p15N_fixed_view.mp4) |
+
+| 水面 0.15 N/桨 · 跟随侧视视角 | 水面 0.15 N/桨 · 水下艇尾追随视角 |
+| :---: | :---: |
+| <a href="Videos/Surface_Propulsion/prop310_0p15N_follow_side.mp4"><img src="Videos/Previews/prop310_0p15N_follow_side.gif" alt="水面跟随侧视视角" width="100%" /></a> | <a href="Videos/Surface_Propulsion/prop310_0p15N_underwater_stern.mp4"><img src="Videos/Previews/prop310_0p15N_underwater_stern.gif" alt="水下艇尾追随视角" width="100%" /></a> |
+| **Fluent CFD** · 自由液面与首仰动态 `(+1.68°)` · [原画 MP4](Videos/Surface_Propulsion/prop310_0p15N_follow_side.mp4) | **Fluent CFD** · 推进器尾部与水线近景 · [原画 MP4](Videos/Surface_Propulsion/prop310_0p15N_underwater_stern.mp4) |
+
+### B. 双注射筒浮力调节系统仿真（Python 简化动力学模型，非 Fluent CFD）
+
+| 九阶段潜浮-悬浮-航行-上浮全流程（目标 0.50 m） | 四种深度控制策略动态对比（方案 A / B / C / D） |
+| :---: | :---: |
+| <a href="Videos/Buoyancy_System/video4_vbs_full_mission_9stage.mp4"><img src="Videos/Previews/video4_vbs_full_mission_9stage.gif" alt="双注射筒九阶段潜浮全流程" width="100%" /></a> | <a href="Videos/Buoyancy_System/video5_vbs_control_comparison_ABCD.mp4"><img src="Videos/Previews/video5_vbs_control_comparison_ABCD.gif" alt="四种深度控制策略对比" width="100%" /></a> |
+| **Python 简化模型** · 方案 D 零超调、能耗 `8.06 J` · [原画 MP4](Videos/Buoyancy_System/video4_vbs_full_mission_9stage.mp4) | **Python 简化模型** · 含预测制动与抗饱和对比 · [原画 MP4](Videos/Buoyancy_System/video5_vbs_control_comparison_ABCD.mp4) |
+
+---
+
 ## 一、项目介绍与设计目标
 
 - **目标定位**：低速、小型化、可实现**水面漂浮 ↔ 水下中性悬浮 ↔ 定深前向巡航**的微型水下机器人。
@@ -140,7 +183,11 @@ UnderwaterRobot/
 ├── Scripts/                           # 关键核算、审计与绘图脚本快捷入口
 ├── Data/                              # 全部 CSV、JSON、6DOF 与逐歩动量源守恒日志
 ├── Figures/                           # 全部高清三视图、切片与对比曲线 PNG
-├── Videos/                            # 8 路 MP4 动画（CFD 6 路 + Python 模型 2 路）
+├── Videos/                            # 8 路 MP4 原画（Git LFS）与 Previews/ 轻量 GIF 预览
+│   ├── Previews/                      # 8 路自动播放 GIF 预览图（供 GitHub 首页直接展示）
+│   ├── Surface_Propulsion/            # 水面推进 3 路 MP4 (Fluent CFD)
+│   ├── Submerged_Propulsion/          # 水下悬浮/航行/对比 3 路 MP4 (Fluent CFD)
+│   └── Buoyancy_System/               # 浮力调节与控制对比 2 路 MP4 (Python 模型)
 └── Docs/                              # REPORT_PROP310_zh / VERIFY_SUMMARY_zh / REPORT_SUB310_zh
 ```
 
